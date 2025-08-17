@@ -1,0 +1,222 @@
+\documentclass[a4paper]{article}
+\usepackage{hyperref}
+\usepackage{fullpage}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{textcomp}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\textheight=10in
+\pagestyle{empty}
+\raggedright
+\usepackage[left=0.3in,right=0.3in,bottom=0.2in,top=0.3in]{geometry}
+\usepackage{etoolbox,refcount}
+\usepackage{multicol}
+
+\newcounter{countitems}
+\newcounter{nextitemizecount}
+\newcommand{\setupcountitems}{%
+  \stepcounter{nextitemizecount}%
+  \setcounter{countitems}{0}%
+  \preto\item{\stepcounter{countitems}}%
+}
+\makeatletter
+\newcommand{\computecountitems}{%
+  \edef\@currentlabel{\number\c@countitems}%
+  \label{countitems@\number\numexpr\value{nextitemizecount}-1\relax}%
+}
+\newcommand{\nextitemizecount}{%
+  \getrefnumber{countitems@\number\c@nextitemizecount}%
+}
+\newcommand{\previtemizecount}{%
+  \getrefnumber{countitems@\number\numexpr\value{nextitemizecount}-1\relax}%
+}
+\makeatother    
+\newenvironment{AutoMultiColItemize}{%
+\ifnumcomp{\nextitemizecount}{>}{3}{\begin{multicols}{2}}{}%
+\setupcountitems\begin{itemize}}%
+{\end{itemize}%
+\unskip\computecountitems\ifnumcomp{\previtemizecount}{>}{3}{\end{multicols}}{}}
+
+\def\bull{\vrule height 0.7ex width .7ex depth -.1ex }
+
+% DEFINITIONS FOR RESUME %%%%%%%%%%%%%%%%%%%%%%%
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=magenta,      
+    urlcolor=black,
+    pdftitle={Kartikeya's Resume},
+    pdfpagemode=FullScreen,
+}
+
+\newcommand{\area} [2] {
+    \vspace*{-9pt}
+    \begin{verse}
+        \textbf{#1}   #2 
+    \end{verse}
+}
+
+\newcommand{\lineunder} {
+    \vspace*{-8pt} \\
+    \hspace*{-18pt} \hrulefill \\
+}
+
+\newcommand{\header} [1] {
+    {\hspace*{-18pt}\vspace*{4pt} \textsc{#1}}
+    \vspace*{-4pt} \lineunder
+}
+
+\newcommand{\employer} [3] {
+    { \textbf{#1} (#2)\\ \underline{\textbf{\emph{#3}}}\\  }
+}
+
+\newcommand{\contact} [3] {
+    \vspace*{-10pt}
+    \begin{center}
+        {\Huge \scshape {#1}}\\
+        #2 \\ #3
+    \end{center}
+    \vspace*{-8pt}
+}
+
+\newenvironment{achievements}{
+    \begin{list}
+        {$\bullet$}{\topsep 0pt \itemsep -2pt}}{\vspace*{2pt}
+    \end{list}
+}
+
+\newcommand{\schoolwithcourses} [4] {
+    \textbf{#1} #2 $\bullet$ #3\\
+    #4 \\
+    \vspace*{3pt}
+}
+
+\newcommand{\school} [4] {
+    \textbf{#1} #2 $\bullet$ #3\\
+    #4 \\
+}
+% END RESUME DEFINITIONS %%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\normalsize % Changed to normal text size
+\vspace*{-35pt}
+
+%==== Profile ====%
+\vspace*{-6pt}
+\begin{center}
+	{\Large \scshape {Kartikeya Agnihotri}}\\
+	\vspace{0.5mm}
+	India $\cdot$ \underline{kagnihotri\_be22@thapar.edu} $\cdot$ +91 9369053219 $\cdot$ \href{https://github.com/awlygod}{\underline{Github}} $\cdot$ \href{https://www.linkedin.com/in/suraj-tripathi-21b3a5271/}{\underline{Linkedin}} $\cdot$ \href{https://leetcode.com/}{\underline{Leetcode}} \\
+\end{center}
+
+%==== Education ====%
+\vspace{1mm}
+\header{Education}
+\vspace{0.5mm}
+\textbf{Thapar Institute of Engineering and Technology}\hfill Patiala\\
+B.E. Computer Engineering $\cdot$ Current GPA: 7.39 \hfill 2022 - 2026\\
+\vspace{1mm}
+
+%==== Experience ====%
+\header{Experience}
+\vspace{0.5mm}
+
+\textbf{Intern}\hfill Jun 2024 – Jul 2024\\
+\textit{Mapa Aunty (Startup for Pregnant Women)}\\
+\vspace{0.5mm}
+\begin{itemize} \itemsep -1pt
+    \item Developed an app connecting pregnant women with nutritionists, physiotherapists, and doctors.
+    \item Built features for diet tracking, consultations, and holistic wellness care.
+\end{itemize}
+\vspace{1mm}
+
+\textbf{App Developer (Freelance)}\hfill 2023 – Present\\
+\vspace{0.5mm}
+\begin{itemize} \itemsep -1pt
+    \item Built cross-platform apps with Flutter \& Firebase, ensuring scalable architecture and smooth UI/UX.
+    \item Delivered apps for clients and startups with focus on performance and reliability.
+\end{itemize}
+\vspace{0.5mm}
+
+\textbf{Summer Intern – Drone Mobility Project}\hfill Jun 2023 – Jul 2023\\
+\textit{Thapar Institute of Engineering and Technology}\\
+\vspace{0.5mm}
+\begin{itemize} \itemsep -1pt
+    \item Built a drone tracking app using GPS and live telemetry data.
+    \item Integrated app features with drone control systems in collaboration with hardware engineers.
+\end{itemize}
+\vspace{0.5mm}
+
+%==== Projects ====%
+\header{Projects}
+\vspace{0.5mm}
+
+\textbf{College Social Networking App} $\cdot$ \href{https://play.google.com/store/apps/details?id=com.kartikeyaagnihotri.webb}{\underline{Play Store}}\\
+\textit{Flutter, Firebase, Google Cloud Storage, Google Maps API, Cloudflare CDN}\\
+\vspace{0.5mm}
+\begin{itemize} \itemsep -1pt
+    \item Complete college ecosystem with 30+ society spaces, events \& clubs, polls, anonymous chat groups.
+    \item Integrated Google Maps, Google Cloud Storage, notifications, and Cloudflare CDN/video compression for optimized performance.
+\end{itemize}
+\vspace{0.5mm}
+
+\textbf{Cycle Rental \& Campus Auto Booking App}\\
+\textit{Flutter, Google Maps API, Firebase}\\
+\vspace{0.5mm}
+\begin{itemize} \itemsep -1pt
+    \item Uber-style booking system for cycles and campus autos using Google Maps API.
+    \item Built for Thapar students with real-time tracking and booking functionality.
+\end{itemize}
+\vspace{0.5mm}
+
+\textbf{AI-Powered Facial Feature Analysis App}\\
+\textit{Python, TensorFlow, CNN}\\
+\vspace{0.5mm}
+\begin{itemize} \itemsep -1pt
+    \item CNN model trained on 50,000 images to analyze facial features and generate insights \& ratings.
+    \item Implemented deep learning techniques for accurate facial recognition and analysis.
+\end{itemize}
+\vspace{0.5mm}
+
+\textbf{RAG Based LLM for Hospitals}\\
+\textit{Python, Large Language Models, NLP}\\
+\vspace{0.5mm}
+\begin{itemize} \itemsep -1pt
+    \item Large language model to estimate surgery costs across multiple hospitals using structured and unstructured medical data.
+    \item Implemented retrieval-augmented generation for accurate cost predictions.
+\end{itemize}
+\vspace{0.5mm}
+
+%==== Other Projects ====%
+\textbf{Additional Projects:}
+\begin{itemize} \itemsep -1pt
+    \item \textbf{Pregnancy Nutritionist Connection App} – Connected pregnant women with nutritionists for personalized diet plans.
+    \item \textbf{YouTube Clone} – Video-sharing platform with upload functionality.
+    \item \textbf{WhatsApp Clone} – Real-time one-to-one and group chat with media sharing.
+    \item \textbf{Other Apps \& Tools} – Chatbot (ChatGPT API), image generator (DALL·E API), live video calls (ZegoCloud SDK).
+\end{itemize}
+\vspace{0.5mm}
+
+%==== Achievements ====%
+\header{Achievements}
+\vspace{0.5mm}
+\begin{itemize} \itemsep -1pt
+    \item Published a College Ecosystem Platform on Play Store, designed for 12+ student societies with media sharing, polls, chats, maps, and event spaces.
+    \item Built a Cycle Rental \& Campus Auto Booking System (Uber-style) for Thapar students using Google Maps API.
+\end{itemize}
+\vspace{1mm}
+
+%==== Skills ====%
+\header{Technical Skills}
+\vspace{0.5mm}
+\begin{tabular}{@{}l@{\hspace{0.8cm}}l}
+	\textbf{Programming Languages:} & C, C++, Python, Dart, JavaScript \\[1pt]
+    \textbf{Frameworks \& Tools:} & Flutter, Firebase, Node.js, Express.js \\[1pt]
+    \textbf{Cloud Platforms:} & Google Cloud Platform (GCP), Amazon Web Services (AWS) \\[1pt]
+    \textbf{ML/AI:} & Scikit-learn, TensorFlow, Large Language Models (LLMs), Deep Learning\\[1pt]
+    \textbf{Core Expertise:} & Mobile App Development, API Integration, Machine Learning\\
+\end{tabular}
+\vspace{1mm}
+
+\end{document}
